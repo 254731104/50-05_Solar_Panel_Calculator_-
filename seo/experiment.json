@@ -1,0 +1,15 @@
+{
+  "site": "50_5_Solar_Panel_Calculator",
+  "strategy": "vs-and-alternatives",
+  "source": "https://mp.weixin.qq.com/s/q9brNUDwT0eoBlARdr7F7g",
+  "applied": "2026-12-04",
+  "rules": [
+    "Create /vs/ routes with source-based switching triggers",
+    "Add step-by-step migration guidance",
+    "Link alternatives from every page and sitemap"
+  ],
+  "counts": {
+    "pages_linked": 93,
+    "vs_pages": 3
+  }
+}
