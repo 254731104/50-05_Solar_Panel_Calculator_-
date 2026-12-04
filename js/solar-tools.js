@@ -31,10 +31,10 @@
     var current = null;
     function render() {
       var bill = Number(val('[data-bill]', '200'));
-      if (!(bill > 0)) { out.textContent = 'Enter a monthly electricity bill greater than zero.'; return; }
+      if (!(bill > 0)) { current = null; out.textContent = 'Enter a monthly electricity bill greater than zero.'; return; }
       var p = { bill: bill, state: val('[data-state]', 'CA'), orientation: val('[data-orientation]', 'south'),
         tilt: val('[data-tilt]', '25'), rate: val('[data-rate]', ''), kw: val('[data-kw]', ''),
-        costPerWatt: val('[data-cost]', '2.80'), battery: !!form.querySelector('[data-battery]').checked };
+        costPerWatt: val('[data-cost]', '2.80'), battery: !!(form.querySelector('[data-battery]') && form.querySelector('[data-battery]').checked) };
       current = D.calculate(p);
       var r = current;
       out.innerHTML = '';
@@ -53,7 +53,7 @@
       });
       out.appendChild(grid);
       var note = document.createElement('p'); note.className = 'text-xs text-slate-500 mt-4';
-      note.textContent = r.state.name + ' · ' + money(r.rate) + '/kWh · federal 30% (' + money(r.federal) + ') · state incentive (' + money(r.stateIncentive) + ') · ' + r.co2Tons + ' t CO2 ≈ ' + r.trees + ' trees/year · net metering ' + (r.state.netMetering ? 'available' : 'limited');
+      note.textContent = r.state.name + ' · ' + '$' + r.rate.toFixed(2) + '/kWh · federal 30% (' + money(r.federal) + ') · state incentive (' + money(r.stateIncentive) + ') · ' + r.co2Tons + ' t CO2 ≈ ' + r.trees + ' trees/year · net metering ' + (r.state.netMetering ? 'available' : 'limited');
       out.appendChild(note);
     }
     form.addEventListener('input', render);
